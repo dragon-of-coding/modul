@@ -59,6 +59,42 @@ namespace TaxiOrder
             return result.Trim();
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: проверка цифр продублирована для +7 и 8, глубокие вложенные if, магические длины 12 и 11.
+        // private bool IsValidPhone(string text)
+        // {
+        //     string phone = (text ?? "").Trim();
+        //     if (phone.StartsWith("+7"))
+        //     {
+        //         if (phone.Length == 12)
+        //         {
+        //             bool digitsOk = true;
+        //             for (int i = 2; i < phone.Length; i++)
+        //             {
+        //                 if (phone[i] < '0' || phone[i] > '9') digitsOk = false;
+        //             }
+        //             if (digitsOk) return true;
+        //         }
+        //     }
+        //     else
+        //     {
+        //         if (phone.StartsWith("8"))
+        //         {
+        //             if (phone.Length == 11)
+        //             {
+        //                 bool digitsOk = true;
+        //                 for (int i = 1; i < phone.Length; i++)
+        //                 {
+        //                     if (phone[i] < '0' || phone[i] > '9') digitsOk = false;
+        //                 }
+        //                 if (digitsOk) return true;
+        //             }
+        //         }
+        //     }
+        //     return false;
+        // }
+        // Хорошо: общий метод IsDigits и ранние return — короче и без копипаста.
+
         private bool IsValidPhone(string text)
         {
             string phone = (text ?? "").Trim();

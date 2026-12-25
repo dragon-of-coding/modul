@@ -5,6 +5,38 @@ namespace FuelCalculator
 {
     public partial class MainPage : ContentPage
     {
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: целочисленное деление (int)fuel / (int)distance * 100 теряет дробную часть,
+        // double.Parse падает на пустом поле, проверки вложены друг в друга.
+        // private void OnCalculateClicked(object sender, EventArgs e)
+        // {
+        //     _errorLabel.Text = "";
+        //     if (_distanceEntry.Text != null && _fuelEntry.Text != null)
+        //     {
+        //         if (_distanceEntry.Text.Length > 0 && _fuelEntry.Text.Length > 0)
+        //         {
+        //             double distance = double.Parse(_distanceEntry.Text.Replace(',', '.'));
+        //             double fuel = double.Parse(_fuelEntry.Text.Replace(',', '.'));
+        //             if (distance > 0 && fuel > 0)
+        //             {
+        //                 double consumption = (int)fuel / (int)distance * 100;
+        //                 _consumptionLabel.Text = "Расход (л/100 км): " + consumption.ToString("0.00");
+        //                 if (_isWindows)
+        //                 {
+        //                     double price = double.Parse(_priceEntry.Text.Replace(',', '.'));
+        //                     if (price > 0)
+        //                     {
+        //                         _tripCostLabel.Text = "Стоимость поездки: " + (fuel * price).ToString("0.00") + " руб.";
+        //                         _perKmLabel.Text = "Стоимость 1 км: " + (fuel * price / distance).ToString("0.00") + " руб.";
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
+        // Хорошо: TryParsePositive с ранним return, обычное деление double,
+        // сначала общая проверка, затем расчёт.
+
         private void OnCalculateClicked(object sender, EventArgs e)
         {
             _errorLabel.Text = "";

@@ -26,6 +26,45 @@ namespace GuessNumber
             }
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: глубокие вложенные if, int.Parse бросает исключение на буквах,
+        // тексты ошибок размазаны по веткам.
+        // private void OnNewGameClicked(object sender, EventArgs e)
+        // {
+        //     if (_isWindows)
+        //     {
+        //         if (_minEntry.Text != null && _maxEntry.Text != null)
+        //         {
+        //             try
+        //             {
+        //                 int min = int.Parse(_minEntry.Text.Trim());
+        //                 int max = int.Parse(_maxEntry.Text.Trim());
+        //                 if (min >= -1000000 && min <= 1000000)
+        //                 {
+        //                     if (max >= -1000000 && max <= 1000000)
+        //                     {
+        //                         if (min < max)
+        //                         {
+        //                             _min = min;
+        //                             _max = max;
+        //                             StartGame();
+        //                         }
+        //                         else { _boundsErrorLabel.Text = "Минимум должен быть меньше максимума"; }
+        //                     }
+        //                     else { _boundsErrorLabel.Text = "Максимум вне диапазона"; }
+        //                 }
+        //                 else { _boundsErrorLabel.Text = "Минимум вне диапазона"; }
+        //             }
+        //             catch (FormatException)
+        //             {
+        //                 _boundsErrorLabel.Text = "Введите целые числа";
+        //             }
+        //         }
+        //     }
+        // }
+        // Хорошо: TryParse без исключений, одно составное условие и ранний return,
+        // при ошибке текущая игра сохраняется.
+
         private void OnNewGameClicked(object sender, EventArgs e)
         {
             if (!_isWindows)

@@ -67,6 +67,40 @@ namespace Quiz
             GoNext();
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: для каждого варианта ответа своя ветка, проверка «верно/неверно»
+        // и сообщение продублированы, легко забыть одну из веток.
+        // private void ConfirmAnswer()
+        // {
+        //     if (_answerPicker.SelectedIndex == 0)
+        //     {
+        //         if (_questions[_index].Correct == 0) { _score++; _messageLabel.Text = "Верно!"; }
+        //         else { _messageLabel.Text = "Неверно. Правильный ответ: " + _questions[_index].Options[_questions[_index].Correct]; }
+        //     }
+        //     else
+        //     {
+        //         if (_answerPicker.SelectedIndex == 1)
+        //         {
+        //             if (_questions[_index].Correct == 1) { _score++; _messageLabel.Text = "Верно!"; }
+        //             else { _messageLabel.Text = "Неверно. Правильный ответ: " + _questions[_index].Options[_questions[_index].Correct]; }
+        //         }
+        //         else
+        //         {
+        //             if (_answerPicker.SelectedIndex == 2)
+        //             {
+        //                 if (_questions[_index].Correct == 2) { _score++; _messageLabel.Text = "Верно!"; }
+        //                 else { _messageLabel.Text = "Неверно. Правильный ответ: " + _questions[_index].Options[_questions[_index].Correct]; }
+        //             }
+        //         }
+        //     }
+        //     _answerPicker.IsEnabled = false;
+        //     _answerButton.Text = "Далее";
+        //     _answerButton.IsEnabled = true;
+        //     _answered = true;
+        // }
+        // Хорошо: выбор сохраняется в question.Selected, проверка одна на все вопросы,
+        // состояние _answered меняется в одном месте.
+
         private void ConfirmAnswer()
         {
             int selected = _answerPicker.SelectedIndex;

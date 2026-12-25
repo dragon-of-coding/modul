@@ -40,6 +40,36 @@ namespace UnitConverter
             Calculate(false);
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: категория обрабатывается разветвлённым if/else с копипастом,
+        // double.Parse падает на пустом вводе, вывод единиц перепутан (масса для расстояния).
+        // private void Calculate(bool isAuto)
+        // {
+        //     string text = _valueEntry.Text.Trim();
+        //     if (text.Length > 0)
+        //     {
+        //         double value = double.Parse(text.Replace(',', '.'));
+        //         if (value >= 0)
+        //         {
+        //             double result = 0;
+        //             if (_categoryPicker.SelectedIndex == 0)
+        //             {
+        //                 double[] coef = { 0.001, 1, 1000, 100000, 1000000 };
+        //                 result = value * coef[_fromPicker.SelectedIndex] / coef[_toPicker.SelectedIndex];
+        //             }
+        //             else
+        //             {
+        //                 double[] coef = { 0.001, 0.01, 0.1, 1, 1000 };
+        //                 result = value * coef[_fromPicker.SelectedIndex] / coef[_toPicker.SelectedIndex];
+        //             }
+        //             _resultLabel.Text = value + " " + _massUnits[_fromPicker.SelectedIndex] + " = " + result + " " + _massUnits[_toPicker.SelectedIndex];
+        //         }
+        //         else { _errorLabel.Text = "Введите неотрицательное число"; }
+        //     }
+        // }
+        // Хорошо: массивы _massCoef/_distanceCoef выбираются одним методом, TryParse без исключений,
+        // ранние return и единый вывод результата с правильными единицами.
+
         private void Calculate(bool isAuto)
         {
             _errorLabel.Text = "";

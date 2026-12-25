@@ -30,6 +30,32 @@ namespace AreaCalculator
             if (_isWindows) _formulaLabel.Text = "Формула: " + _formulas[index];
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: для каждой фигуры свой блок с повторным разбором полей,
+        // глубокие вложенные if, double.Parse падает на пустом вводе.
+        // private void OnCalculateClicked(object sender, EventArgs e)
+        // {
+        //     _errorLabel.Text = "";
+        //     double a = double.Parse(_entryA.Text.Replace(',', '.'));
+        //     double b = double.Parse(_entryB.Text.Replace(',', '.'));
+        //     if (_figurePicker.SelectedIndex == 0)
+        //     {
+        //         if (a > 0 && b > 0) _resultLabel.Text = "Площадь: " + (a * b);
+        //         else _errorLabel.Text = "Введите положительные числа";
+        //     }
+        //     else
+        //     {
+        //         if (_figurePicker.SelectedIndex == 1)
+        //         {
+        //             if (a > 0 && b > 0) _resultLabel.Text = "Площадь: " + (a * b / 2);
+        //             else _errorLabel.Text = "Введите положительные числа";
+        //         }
+        //         // и так ещё три фигуры; у трапеции свой отдельный разбор _entryC
+        //     }
+        // }
+        // Хорошо: TryParsePositive с ранним return, switch по фигуре,
+        // одна проверка на все фигуры, переполнение обрабатывается.
+
         private void OnCalculateClicked(object sender, EventArgs e)
         {
             _errorLabel.Text = "";

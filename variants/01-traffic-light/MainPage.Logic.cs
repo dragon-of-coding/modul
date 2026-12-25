@@ -27,6 +27,41 @@ namespace TrafficLight
             _greenLabel.BackgroundColor = _colorIndex == 2 ? Colors.Green : Colors.LightGray;
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: глубокие вложенные if, текст ошибки продублирован, проверка и запуск таймера смешаны.
+        // private void OnStartClicked(object sender, EventArgs e)
+        // {
+        //     if (_isWindows)
+        //     {
+        //         if (!_isAuto)
+        //         {
+        //             _errorLabel.Text = "";
+        //             if (int.TryParse(_intervalEntry.Text, out int seconds))
+        //             {
+        //                 if (seconds >= 1 && seconds <= 60)
+        //                 {
+        //                     _timer.Interval = TimeSpan.FromSeconds(seconds);
+        //                     _timer.Start();
+        //                     _isAuto = true;
+        //                     _switchButton.IsEnabled = false;
+        //                     _startButton.IsEnabled = false;
+        //                     _stopButton.IsEnabled = true;
+        //                     _intervalEntry.IsEnabled = false;
+        //                 }
+        //                 else
+        //                 {
+        //                     _errorLabel.Text = "Интервал должен быть целым числом от 1 до 60";
+        //                 }
+        //             }
+        //             else
+        //             {
+        //                 _errorLabel.Text = "Интервал должен быть целым числом от 1 до 60";
+        //             }
+        //         }
+        //     }
+        // }
+        // Хорошо: проверка отделена, ранний return, один текст ошибки.
+
         private void OnStartClicked(object sender, EventArgs e)
         {
             if (!_isWindows || _isAuto) return;

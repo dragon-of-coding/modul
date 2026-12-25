@@ -50,6 +50,27 @@ namespace ExpenseCalculator
             _descriptionEntry.Text = "";
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: после каждого добавления весь список заново сортируется пузырьком —
+        // лишние проходы по коллекции и лишние уведомления списку.
+        // private void InsertByDate(Expense expense)
+        // {
+        //     _expenses.Add(expense);
+        //     for (int i = 0; i < _expenses.Count - 1; i++)
+        //     {
+        //         for (int j = 0; j < _expenses.Count - 1 - i; j++)
+        //         {
+        //             if (_expenses[j].Date < _expenses[j + 1].Date)
+        //             {
+        //                 Expense temp = _expenses[j];
+        //                 _expenses[j] = _expenses[j + 1];
+        //                 _expenses[j + 1] = temp;
+        //             }
+        //         }
+        //     }
+        // }
+        // Хорошо: вставка сразу на нужное место — один проход, остальные элементы не трогаются.
+
         private void InsertByDate(Expense expense)
         {
             for (int i = 0; i < _expenses.Count; i++)

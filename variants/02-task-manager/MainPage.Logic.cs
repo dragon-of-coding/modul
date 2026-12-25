@@ -15,6 +15,43 @@ namespace TaskManager
             return Path.Combine(FileSystem.AppDataDirectory, "tasks.json");
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: вложенные if, Trim вызывается многократно, создание объекта смешано с проверками.
+        // private void OnAddClicked(object sender, EventArgs e)
+        // {
+        //     _errorLabel.Text = "";
+        //     if (_titleEntry.Text != null)
+        //     {
+        //         if (_titleEntry.Text.Trim().Length > 0)
+        //         {
+        //             TaskItem item = new TaskItem();
+        //             item.Title = _titleEntry.Text.Trim();
+        //             if (_descEntry.Text != null)
+        //             {
+        //                 item.Description = _descEntry.Text.Trim();
+        //             }
+        //             else
+        //             {
+        //                 item.Description = "";
+        //             }
+        //             item.IsCompleted = false;
+        //             _tasks.Add(item);
+        //             _titleEntry.Text = "";
+        //             _descEntry.Text = "";
+        //             SaveTasks();
+        //         }
+        //         else
+        //         {
+        //             _errorLabel.Text = "Введите заголовок задачи";
+        //         }
+        //     }
+        //     else
+        //     {
+        //         _errorLabel.Text = "Введите заголовок задачи";
+        //     }
+        // }
+        // Хорошо: string.IsNullOrWhiteSpace, ранний return, Trim один раз.
+
         private void OnAddClicked(object sender, EventArgs e)
         {
             _errorLabel.Text = "";

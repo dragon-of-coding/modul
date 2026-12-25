@@ -25,6 +25,30 @@ namespace TemperatureConverter
             Calculate(true);
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: value * (9 / 5) — 9 / 5 в C# целочисленно равно 1, формула даёт неверный результат;
+        // double.Parse падает на пустом вводе, ветки направлений продублированы.
+        // private void Calculate(bool isAuto)
+        // {
+        //     _errorLabel.Text = "";
+        //     if (_temperatureEntry.Text != null && _temperatureEntry.Text.Length > 0)
+        //     {
+        //         double value = double.Parse(_temperatureEntry.Text.Replace(',', '.'));
+        //         if (_directionPicker.SelectedIndex == 0)
+        //         {
+        //             double result = value * (9 / 5) + 32;
+        //             _resultLabel.Text = "Результат: " + result.ToString("0.00") + " °F";
+        //         }
+        //         else
+        //         {
+        //             double result = (value - 32) * 5 / 9;
+        //             _resultLabel.Text = "Результат: " + result.ToString("0.00") + " °C";
+        //         }
+        //     }
+        // }
+        // Хорошо: деление с плавающей точкой (value * 9 / 5), TryParse без исключений,
+        // одна формула и общий вывод с единицами.
+
         private void Calculate(bool isAuto)
         {
             _errorLabel.Text = "";

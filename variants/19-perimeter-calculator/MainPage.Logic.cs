@@ -30,6 +30,41 @@ namespace PerimeterCalculator
             if (_isWindows) _formulaLabel.Text = "Формула: " + _formulas[index];
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: у каждой фигуры своя ветка с повторной проверкой полей,
+        // double.Parse без TryParse, проверка треугольника — длинным условием в ветке.
+        // private void OnCalculateClicked(object sender, EventArgs e)
+        // {
+        //     _errorLabel.Text = "";
+        //     if (_figurePicker.SelectedIndex == 0)
+        //     {
+        //         double a = double.Parse(_entryA.Text.Replace(',', '.'));
+        //         if (a > 0) _resultLabel.Text = "Периметр: " + (4 * a);
+        //         else _errorLabel.Text = "Введите положительные числа";
+        //     }
+        //     else
+        //     {
+        //         if (_figurePicker.SelectedIndex == 1)
+        //         {
+        //             double a = double.Parse(_entryA.Text.Replace(',', '.'));
+        //             double b = double.Parse(_entryB.Text.Replace(',', '.'));
+        //             if (a > 0 && b > 0) _resultLabel.Text = "Периметр: " + (2 * (a + b));
+        //             else _errorLabel.Text = "Введите положительные числа";
+        //         }
+        //         else
+        //         {
+        //             double a = double.Parse(_entryA.Text.Replace(',', '.'));
+        //             double b = double.Parse(_entryB.Text.Replace(',', '.'));
+        //             double c = double.Parse(_entryC.Text.Replace(',', '.'));
+        //             if (a > 0 && b > 0 && c > 0 && a + b > c && a + c > b && b + c > a)
+        //                 _resultLabel.Text = "Периметр: " + (a + b + c);
+        //             else _errorLabel.Text = "Ошибка";
+        //         }
+        //     }
+        // }
+        // Хорошо: TryParsePositive с ранним return, switch по фигуре,
+        // проверка треугольника вынесена в понятное отдельное условие.
+
         private void OnCalculateClicked(object sender, EventArgs e)
         {
             _errorLabel.Text = "";

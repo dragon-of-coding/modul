@@ -7,6 +7,37 @@ namespace CashExchange
     {
         private int[] _denominations = { 5000, 2000, 1000, 500, 200, 100, 50 };
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: расчёт скопирован для каждого номинала, длинная проверка выбора,
+        // double вместо decimal (ошибки округления), double.Parse падает на пустом поле.
+        // private void OnCalculateClicked(object sender, EventArgs e)
+        // {
+        //     _errorLabel.Text = "";
+        //     double amount = double.Parse(_amountEntry.Text.Replace(',', '.'));
+        //     if (amount > 0)
+        //     {
+        //         if (_checks[0].IsChecked == true || _checks[1].IsChecked == true || _checks[2].IsChecked == true ||
+        //             _checks[3].IsChecked == true || _checks[4].IsChecked == true || _checks[5].IsChecked == true ||
+        //             _checks[6].IsChecked == true)
+        //         {
+        //             double remainder = amount;
+        //             if (_checks[0].IsChecked == true)
+        //             {
+        //                 int count = (int)(remainder / 5000);
+        //                 remainder -= count * 5000;
+        //             }
+        //             if (_checks[1].IsChecked == true)
+        //             {
+        //                 int count = (int)(remainder / 2000);
+        //                 remainder -= count * 2000;
+        //             }
+        //             // и так ещё для 1000, 500, 200, 100 и 50
+        //         }
+        //     }
+        // }
+        // Хорошо: номиналы в массиве и один цикл, decimal вместо double,
+        // ранние return и общая проверка выбора.
+
         private void OnCalculateClicked(object sender, EventArgs e)
         {
             _errorLabel.Text = "";

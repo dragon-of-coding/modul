@@ -44,6 +44,16 @@ namespace WaterTracker
             UpdateLabels();
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: целочисленное деление _total / _goal * 100 всегда даёт 0 — процент неверный.
+        // private void UpdateLabels()
+        // {
+        //     _totalLabel.Text = "Выпито: " + _total + " мл";
+        //     _goalLabel.Text = "Норма: " + _goal + " мл";
+        //     _percentLabel.Text = "Выполнено: " + (_total / _goal * 100) + " %";
+        // }
+        // Хорошо: деление с плавающей точкой (100.0) и единый метод обновления всех меток.
+
         private void UpdateLabels()
         {
             _totalLabel.Text = "Выпито: " + _total + " мл";

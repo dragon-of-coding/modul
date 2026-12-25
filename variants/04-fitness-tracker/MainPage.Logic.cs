@@ -30,6 +30,21 @@ namespace FitnessTracker
             _nameEntry.Text = "";
         }
 
+        // Пример для ПК 1.5 (в сборке не участвует): «плохой» вариант того же метода.
+        // Минусы: элемент заменяется в ObservableCollection и заново выбирается —
+        // выбор в CollectionView сбрасывается, строка не обновляется, счётчик «застревает».
+        // private void OnPlusClicked(object sender, EventArgs e)
+        // {
+        //     Exercise selected = _exercisesView.SelectedItem as Exercise;
+        //     if (selected == null) return;
+        //     selected.Count++;
+        //     int index = _exercises.IndexOf(selected);
+        //     _exercises[index] = selected;
+        //     _exercisesView.SelectedItem = selected;
+        // }
+        // Хорошо: Exercise реализует INotifyPropertyChanged, строка обновляется точечно,
+        // выбор не теряется, пересоздавать элемент не нужно.
+
         private void OnPlusClicked(object sender, EventArgs e)
         {
             Exercise selected = _exercisesView.SelectedItem as Exercise;
