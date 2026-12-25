@@ -88,6 +88,7 @@ dotnet build variants/02-task-manager/TaskManager.csproj -f net9.0-android -t:Ru
 ## Документация для подготовки
 
 - [`xunit-template/`](xunit-template/README.md) — отдельный шаблон xUnit-тестов (11 тестов на типовые проверки, запуск `dotnet test`).
+- [`docs/profiling-and-complexity.md`](docs/profiling-and-complexity.md) — отладка, Debug/Trace, Stopwatch, профилировщик Visual Studio и подсчёт сложности алгоритма (Big O).
 - [`docs/exam-cheatsheet.md`](docs/exam-cheatsheet.md) — план на 30–35 минут, шаблоны кода и частые грабли.
 - [`docs/criteria-checklist.md`](docs/criteria-checklist.md) — что показать преподавателю по ПК 1.1–1.6.
 - [`scripts/check-all.ps1`](scripts/check-all.ps1) — повторная сборка всех 19 вариантов под Windows и Android.
